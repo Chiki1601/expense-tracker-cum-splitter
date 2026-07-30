@@ -1,0 +1,28 @@
+<div class="dashboard-grid">
+  <mat-card class="stat-card">
+    <mat-card-header>
+      <mat-card-title>Total spent</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p class="stat-value">{{ total() | currency }}</p>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="stat-card">
+    <mat-card-header>
+      <mat-card-title>By category</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (byCategory().size === 0) {
+        <app-empty-state icon="receipt_long" message="No expenses yet — add one to get started." />
+      } @else {
+        @for (entry of byCategory().entries(); track entry[0]) {
+          <div class="category-row">
+            <span class="category-name">{{ entry[0] }}</span>
+            <span class="category-amount">{{ entry[1] | currency }}</span>
+          </div>
+        }
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

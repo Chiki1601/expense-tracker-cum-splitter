@@ -1,0 +1,23 @@
+<form (ngSubmit)="submit()" class="expense-form">
+  <mat-form-field appearance="outline">
+    <mat-label>Description</mat-label>
+    <input matInput name="description" [(ngModel)]="description" required />
+  </mat-form-field>
+
+  <app-currency-input label="Amount" name="amount" [(ngModel)]="amount" />
+  <mat-form-field appearance="outline">
+    <mat-label>Category</mat-label>
+    <mat-select name="category" [(ngModel)]="category">
+      @for (c of categories; track c) {
+      <mat-option [value]="c">{{ c }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Paid by</mat-label>
+    <input matInput name="paidBy" [(ngModel)]="paidBy" placeholder="You" />
+  </mat-form-field>
+
+  <button mat-flat-button color="primary" type="submit">Add expense</button>
+</form>

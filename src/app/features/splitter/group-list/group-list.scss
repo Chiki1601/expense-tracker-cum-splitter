@@ -1,0 +1,24 @@
+.group-page {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.full-width { width: 100%; }
+
+.member-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.member-chips {
+  margin-bottom: 12px;
+}
+
+.hint, .empty {
+  color: color-mix(in srgb, currentColor 60%, transparent);
+  font-style: italic;
+  margin-bottom: 12px;
+}

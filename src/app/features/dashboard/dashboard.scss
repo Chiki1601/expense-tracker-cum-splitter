@@ -1,0 +1,32 @@
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  padding: 8px;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 8px 0 0;
+}
+
+.category-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+  text-transform: capitalize;
+}
+
+.category-amount {
+  font-weight: 500;
+}
+
+.empty {
+  color: color-mix(in srgb, currentColor 60%, transparent);
+  font-style: italic;
+}

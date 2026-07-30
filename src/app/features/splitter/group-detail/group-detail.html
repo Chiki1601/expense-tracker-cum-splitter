@@ -1,0 +1,80 @@
+@if (group(); as g) {
+<h2>{{ g.name }}</h2>
+
+<div class="group-detail-page">
+  <mat-card class="form-card">
+    <mat-card-header><mat-card-title>Add group expense</mat-card-title></mat-card-header>
+    <mat-card-content>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Description</mat-label>
+        <input matInput [(ngModel)]="description" />
+      </mat-form-field>
+
+      <app-currency-input label="Amount" [(ngModel)]="amount" />
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Category</mat-label>
+        <mat-select [(ngModel)]="category">
+          @for (c of categories; track c) {
+          <mat-option [value]="c">{{ c }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Paid by</mat-label>
+        <mat-select [(ngModel)]="paidBy">
+          @for (m of g.members; track m.id) {
+          <mat-option [value]="m.id">{{ m.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <p class="split-label">Split among:</p>
+      @for (m of g.members; track m.id) {
+      <mat-checkbox [checked]="splitAmong.includes(m.id)" (change)="toggleSplitMember(m.id, $event.checked)">
+        {{ m.name }}
+      </mat-checkbox>
+      }
+
+      <button mat-flat-button color="primary" class="full-width add-btn"
+        [disabled]="!description.trim() || !amount || !paidBy || splitAmong.length === 0" (click)="addExpense()">
+        Add expense
+      </button>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="summary-card">
+    <mat-tab-group>
+      <mat-tab label="Expenses">
+        @if (groupExpenses().length === 0) {
+        <app-empty-state icon="receipt_long" message="No expenses yet — add one to get started." />
+        } @else {
+        <mat-list>
+          @for (e of groupExpenses(); track e.id) {
+          <mat-list-item>
+            <span matListItemTitle>{{ e.description }}</span>
+            <span matListItemLine>
+              paid by {{ nameFor(e.paidBy) }} · split among {{ e.splitAmong?.length }} ·
+              {{ e.date | date:'mediumDate' }}
+            </span>
+            <span class="amount">{{ e.amount | currency }}</span>
+          </mat-list-item>
+          }
+        </mat-list>
+        }
+      </mat-tab>
+
+      <mat-tab label="Balances">
+        <app-split-calculator [balances]="balances()" [members]="g.members" />
+      </mat-tab>
+
+      <mat-tab label="Settle up">
+        <app-settle-up [settlements]="settlements()" [members]="g.members" />
+      </mat-tab>
+    </mat-tab-group>
+  </mat-card>
+</div>
+} @else {
+<p>Group not found.</p>
+}

@@ -1,0 +1,13 @@
+<mat-form-field appearance="outline" class="full-width">
+  <mat-label>{{ label() }}</mat-label>
+  <span matTextPrefix>₹&nbsp;</span>
+  <input
+    matInput
+    type="text"
+    inputmode="decimal"
+    [value]="value ?? ''"
+    (input)="handleInput($any($event.target).value)"
+    (blur)="handleBlur()"
+    [disabled]="disabled"
+  />
+</mat-form-field>

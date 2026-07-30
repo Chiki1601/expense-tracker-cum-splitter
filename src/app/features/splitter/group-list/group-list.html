@@ -1,0 +1,57 @@
+<div class="group-page">
+  <mat-card class="form-card">
+    <mat-card-header><mat-card-title>Create a group</mat-card-title></mat-card-header>
+    <mat-card-content>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Group name</mat-label>
+        <input matInput [(ngModel)]="groupName" placeholder="e.g. Goa Trip" />
+      </mat-form-field>
+
+      <div class="member-input-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Member name</mat-label>
+          <input matInput [(ngModel)]="memberNameInput"
+                 (keydown.enter)="addMemberToPending()" placeholder="e.g. Pooja" />
+        </mat-form-field>
+        <button mat-stroked-button type="button" (click)="addMemberToPending()">Add</button>
+      </div>
+
+      @if (pendingMembers.length) {
+        <mat-chip-set class="member-chips">
+          @for (m of pendingMembers; track m.id) {
+            <mat-chip (removed)="removePendingMember(m.id)">
+              {{ m.name }}
+              <button matChipRemove><mat-icon>cancel</mat-icon></button>
+            </mat-chip>
+          }
+        </mat-chip-set>
+      } @else {
+        <p class="hint">Add at least 2 members before creating the group.</p>
+      }
+
+      <button mat-flat-button color="primary" class="full-width"
+              [disabled]="!groupName.trim() || pendingMembers.length < 2"
+              (click)="createGroup()">
+        Create group
+      </button>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="list-card">
+    <mat-card-header><mat-card-title>Your groups</mat-card-title></mat-card-header>
+    <mat-card-content>
+      @if (groups().length === 0) {
+          <app-empty-state icon="receipt_long" message="No expenses yet — add one to get started." />
+      } @else {
+        <mat-nav-list>
+          @for (g of groups(); track g.id) {
+            <a mat-list-item [routerLink]="['/groups', g.id]">
+              <span matListItemTitle>{{ g.name }}</span>
+              <span matListItemLine>{{ g.members.length }} members</span>
+            </a>
+          }
+        </mat-nav-list>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

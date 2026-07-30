@@ -1,0 +1,19 @@
+.expense-page {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.amount {
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+.empty {
+  color: color-mix(in srgb, currentColor 60%, transparent);
+  font-style: italic;
+}
+.clickable-row {
+  cursor: pointer;
+}

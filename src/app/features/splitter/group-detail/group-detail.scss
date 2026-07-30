@@ -1,0 +1,27 @@
+.group-detail-page {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.full-width { width: 100%; margin-bottom: 4px; }
+
+.split-label {
+  margin: 8px 0 4px;
+  font-weight: 500;
+}
+
+.add-btn { margin-top: 16px; }
+
+.summary-card {
+  padding: 8px 16px 16px;
+}
+
+.amount { font-weight: 600; }
+
+.empty {
+  color: color-mix(in srgb, currentColor 60%, transparent);
+  font-style: italic;
+  padding: 16px;
+}

@@ -1,0 +1,35 @@
+@if (expense(); as e) {
+  <mat-card class="detail-card">
+    <mat-card-header><mat-card-title>Edit expense</mat-card-title></mat-card-header>
+    <mat-card-content>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Description</mat-label>
+        <input matInput [(ngModel)]="description" name="description" />
+      </mat-form-field>
+
+      <app-currency-input label="Amount" [(ngModel)]="amount" name="amount" />
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Category</mat-label>
+        <mat-select [(ngModel)]="category" name="category">
+          @for (c of categories; track c) {
+            <mat-option [value]="c">{{ c }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Paid by</mat-label>
+        <input matInput [(ngModel)]="paidBy" name="paidBy" />
+      </mat-form-field>
+
+      <div class="actions">
+        <button mat-button (click)="cancel()">Cancel</button>
+        <button mat-button color="warn" (click)="delete()">Delete</button>
+        <button mat-flat-button color="primary" (click)="save()">Save changes</button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+} @else {
+  <p>Expense not found.</p>
+}

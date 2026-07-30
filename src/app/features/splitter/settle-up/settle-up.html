@@ -1,0 +1,14 @@
+<!-- settle-up.html -->
+@if (settlements().length === 0) {
+  <p class="empty">Everyone's settled up. 🎉</p>
+} @else {
+  <mat-list>
+    @for (s of settlements(); track s.from + s.to) {
+      <mat-list-item>
+        <mat-icon matListItemIcon>arrow_forward</mat-icon>
+        <span matListItemTitle>{{ nameFor(s.from) }} pays {{ nameFor(s.to) }}</span>
+        <span class="amount">{{ s.amount | currency }}</span>
+      </mat-list-item>
+    }
+  </mat-list>
+}

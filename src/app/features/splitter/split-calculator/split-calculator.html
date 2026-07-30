@@ -1,0 +1,19 @@
+<!-- split-calculator.html (cleaner version — use this) -->
+@if (balances().length === 0) {
+   <app-empty-state icon="receipt_long" message="No expenses yet — add one to get started." />
+} @else {
+  <mat-list>
+    @for (b of balances(); track b.memberId) {
+      <mat-list-item>
+        <span matListItemTitle>{{ nameFor(b.memberId) }}</span>
+        @if (b.netAmount > 0) {
+          <span class="net positive">gets back {{ b.netAmount | currency }}</span>
+        } @else if (b.netAmount < 0) {
+          <span class="net negative">owes {{ -b.netAmount | currency }}</span>
+        } @else {
+          <span class="net">settled up</span>
+        }
+      </mat-list-item>
+    }
+  </mat-list>
+}

@@ -1,0 +1,8 @@
+/* split-calculator.scss */
+.net { font-weight: 600; }
+.positive { color: #065F46; }
+.negative { color: #B91C1C; }
+.empty {
+  color: color-mix(in srgb, currentColor 60%, transparent);
+  font-style: italic;
+}
